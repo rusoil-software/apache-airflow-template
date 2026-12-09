@@ -1,0 +1,59 @@
+project:
+  name: nyc_taxi_etl
+  timezone: UTC
+
+source:
+  # Официальный публичный файл NYC TLC Yellow Taxi за январь 2024 года.
+  url: "https://d37ci6vzuryxj.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet"
+  period: "2024-01"
+  filename: "yellow_tripdata_2024-01.parquet"
+
+paths:
+  raw_dir: "/opt/airflow/data/raw"
+  processed_dir: "/opt/airflow/data/processed"
+  reports_dir: "/opt/airflow/data/reports"
+  raw_file: "/opt/airflow/data/raw/yellow_tripdata_2024-01.parquet"
+  cleaned_file: "/opt/airflow/data/processed/cleaned_trips.parquet"
+  transformed_file: "/opt/airflow/data/processed/transformed_trips.parquet"
+  quality_report: "/opt/airflow/data/reports/quality_report.json"
+
+schema:
+  required_columns:
+    - VendorID
+    - tpep_pickup_datetime
+    - tpep_dropoff_datetime
+    - passenger_count
+    - trip_distance
+    - PULocationID
+    - DOLocationID
+    - payment_type
+    - fare_amount
+    - tip_amount
+    - total_amount
+
+cleaning:
+  # Эти параметры являются стартовыми ориентирами.
+  # Студент должен обосновать и при необходимости изменить правила.
+  drop_exact_duplicates: true
+  require_positive_duration: true
+  require_nonnegative_distance: true
+  required_non_null:
+    - tpep_pickup_datetime
+    - tpep_dropoff_datetime
+    - trip_distance
+    - total_amount
+
+validation:
+  min_rows_after_cleaning: 1
+  # Не считайте нулевую стоимость или нулевое расстояние ошибкой без анализа контекста.
+  critical_checks:
+    - no_exact_duplicates
+    - required_fields_not_null
+    - valid_timestamps
+    - nonnegative_distance
+
+airflow:
+  schedule: null
+  retries: 2
+  retry_delay_seconds: 60
+  execution_timeout_minutes: 30

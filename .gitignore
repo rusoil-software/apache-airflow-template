@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+data/raw/*
+data/processed/*
+data/reports/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/reports/.gitkeep
+logs/*
+!logs/.gitkeep
+config/simple_auth_manager_passwords.json.generated
