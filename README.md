@@ -110,7 +110,7 @@ docker compose exec airflow-dag-processor airflow dags list-import-errors
 
 ## Период и расписание
 
-В `config/config.yaml` зафиксирован январь 2024 года для воспроизводимого учебного эксперимента. DAG по умолчанию имеет `schedule=None`, чтобы студент сначала проверил его вручную. После параметризации периода настройте подходящее расписание, например `@monthly`, и объясните, какой период данных обрабатывает каждый запуск.
+В `config/config.yaml` зафиксирован январь 2024 года для воспроизводимого учебного эксперимента. DAG по умолчанию имеет `schedule=None`, чтобы студент сначала проверил его вручную. После параметризации периода настройте подходящее расписание, например `@monthly`, и объясните, какой период данных обрабатывает каждый запуск. В дальнейшем *рекомендуется получить данные за предыдущий месяц текущего года.*
 
 Не включайте ежемесячное расписание для неизменяемого январского файла без осмысления последствий: иначе Airflow будет повторно обрабатывать один и тот же период.
 
@@ -118,10 +118,10 @@ docker compose exec airflow-dag-processor airflow dags list-import-errors
 
 NYC TLC Yellow Taxi Trip Records, январь 2024:
 
-https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+[NYC TLC Yellow Taxi Trip Records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
 
 Прямая ссылка на Parquet:
-https://d37ci6vzuryxj.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet
+[Parquet data](https://d37ci6vzuryxj.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet)
 
 Используйте официальный словарь данных TLC для интерпретации столбцов.
 
